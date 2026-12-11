@@ -39,14 +39,14 @@ export function FloatingMobileNav({
         desktopBreakpoint === 'md' ? 'md:hidden' : 'lg:hidden'
       )}
       style={{
-        bottom: 'calc(12px + env(safe-area-inset-bottom, 0px))',
-        paddingLeft: 'max(12px, env(safe-area-inset-left, 0px))',
-        paddingRight: 'max(12px, env(safe-area-inset-right, 0px))',
+        bottom: 'calc(4px + env(safe-area-inset-bottom, 0px))',
+        paddingLeft: 'max(4px, env(safe-area-inset-left, 0px))',
+        paddingRight: 'max(4px, env(safe-area-inset-right, 0px))',
       }}
     >
       <div
         ref={scrollerRef}
-        className="floating-mobile-nav floating-nav-scroll pointer-events-auto mx-auto flex max-w-xl items-stretch gap-1 overflow-x-auto overscroll-x-contain rounded-full p-1.5"
+        className="floating-mobile-nav floating-nav-scroll pointer-events-auto mx-auto flex max-w-2xl items-stretch gap-1 overflow-x-auto overscroll-x-contain rounded-full p-1.5"
       >
         {items.map(({ to, label, icon: Icon, end, badgeCount }) => (
           <NavLink

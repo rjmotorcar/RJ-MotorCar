@@ -206,12 +206,12 @@ export default function VehicleDetailPage() {
               {rentalMode === 'self_drive' ? (
                 <p className="flex items-center gap-1.5 text-xs text-muted">
                   <ShieldAlert size={14} className="text-tertiary shrink-0" aria-hidden="true" />
-                  Self-drive: fuel excluded · valid license required · deposit{' '}
+                  Self-drive: fuel not included · valid license required · deposit{' '}
                   {formatPeso(settings.booking_rules.self_drive_deposit_centavos)}.
                 </p>
               ) : (
                 <p className="text-xs text-muted">
-                  With driver: includes professional driver-guide (fuel terms confirmed on booking).
+                  With driver: includes professional driver-guide · fuel not included.
                 </p>
               )}
             </div>

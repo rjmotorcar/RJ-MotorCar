@@ -37,7 +37,7 @@ export default function LoginPage() {
   }
 
   return (
-    <main className="min-h-screen flex items-center justify-center bg-surface px-4 py-12">
+    <main className="min-h-screen flex items-center justify-center bg-transparent px-4 py-12">
       <div className="floating-card w-full max-w-md p-6 sm:p-8 space-y-6">
         <Link
           to="/"

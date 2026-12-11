@@ -198,7 +198,7 @@ export const FALLBACK_TOURS: TourPackage[] = [
     poster_url: null,
     hero_image_url: '/images/6.jpg.webp',
     gallery_urls: ['/images/6.jpg.webp', '/images/8.jpg.png', '/images/9.jpg.png', '/images/4.jpg.jpg'],
-    inclusions: ['Driver (guide & photographer)', 'Fuel', 'Pick-up / drop-off'],
+    inclusions: ['Driver (guide & photographer)', 'Pick-up / drop-off'],
     stops: [
       { name: 'Blood Compact Shrine', image_url: '/images/13.jpg.png' },
       { name: 'Baclayon Church', image_url: '/images/12.jpg.png' },
@@ -275,7 +275,7 @@ export const FALLBACK_TOURS: TourPackage[] = [
       '/images/gallery/panglao-shell-museum.jpg',
       '/images/gallery/panglao-moadto.jpg',
     ],
-    inclusions: ['Driver (guide & photographer)', 'Fuel', 'Pick-up / drop-off'],
+    inclusions: ['Driver (guide & photographer)', 'Pick-up / drop-off'],
     stops: [
       { name: 'Hinagdanan Cave', fee_label: 'Entrance ₱50', image_url: '/images/gallery/panglao-hinagdanan-cave.jpg' },
       { name: 'Bohol Bee Farm', fee_label: 'Lunch stop' },
@@ -305,7 +305,7 @@ export const FALLBACK_TOURS: TourPackage[] = [
     poster_url: null,
     hero_image_url: '/images/7.jpg.png',
     gallery_urls: ['/images/7.jpg.png'],
-    inclusions: ['Driver (guide & photographer)', 'Fuel', 'Pick-up / drop-off'],
+    inclusions: ['Driver (guide & photographer)', 'Pick-up / drop-off'],
     stops: [
       { name: 'Giant Swing' },
       { name: 'The Plunge' },
@@ -337,7 +337,7 @@ export const FALLBACK_TOURS: TourPackage[] = [
       '/images/gallery/anda-canumantad-falls.jpg',
       '/images/gallery/anda-cabagnow-cave-pool.jpg',
     ],
-    inclusions: ['Driver (guide & photographer)', 'Fuel', 'Pick-up / drop-off'],
+    inclusions: ['Driver (guide & photographer)', 'Pick-up / drop-off'],
     stops: [
       { name: 'Cadapdapan Rice Terraces' },
       { name: 'Can-Umantad Falls', image_url: '/images/gallery/anda-canumantad-falls.jpg' },
@@ -363,7 +363,7 @@ export const FALLBACK_TOURS: TourPackage[] = [
     poster_url: null,
     hero_image_url: '/images/gallery/anda-canumantad-falls.jpg',
     gallery_urls: ['/images/gallery/anda-canumantad-falls.jpg'],
-    inclusions: ['Driver', 'Fuel', 'Pick-up / drop-off'],
+    inclusions: ['Driver', 'Pick-up / drop-off'],
     stops: [{ name: 'Alicia Panoramic Park' }, { name: 'Mabini Campsite' }],
     is_featured: false,
     is_published: true,

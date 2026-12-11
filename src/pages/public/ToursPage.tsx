@@ -41,7 +41,7 @@ export default function ToursPage() {
             Tours &amp; Packages
           </h1>
           <p className="text-sm text-muted">
-            Swipe tour &amp; spot previews, pick a vehicle tier, and avail online.
+            Swipe tour &amp; spot previews, pick a vehicle tier, and avail online (fuel not included).
           </p>
         </div>
 

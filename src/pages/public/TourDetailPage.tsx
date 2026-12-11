@@ -172,7 +172,7 @@ export default function TourDetailPage() {
               })}
             </ol>
             <p className="text-xs text-muted">
-              Note: Entrance and environmental fees are shouldered by guests unless listed in inclusions.
+              Note: Fuel, entrance, and environmental fees are not included unless listed in inclusions.
             </p>
           </div>
         </div>

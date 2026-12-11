@@ -424,8 +424,8 @@ export default function BookServicePage() {
                       </div>
                       <p className="text-xs text-muted">
                         {rentalMode === 'self_drive'
-                          ? `Self-drive: fuel excluded · refundable security deposit ${formatPeso(settings.booking_rules.self_drive_deposit_centavos)}.`
-                          : 'With driver: includes professional driver-guide.'}
+                          ? `Self-drive: fuel not included · refundable security deposit ${formatPeso(settings.booking_rules.self_drive_deposit_centavos)}.`
+                          : 'With driver: includes professional driver-guide · fuel not included.'}
                       </p>
                       {hasDateConflict && (
                         <p role="alert" className="rounded-xl bg-red-50 px-3 py-2 text-xs font-medium text-red-800">

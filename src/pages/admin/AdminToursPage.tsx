@@ -59,7 +59,7 @@ export default function AdminToursPage() {
     setHeroUrl('/images/6.jpg.webp');
     setPosterUrl(null);
     setGalleryUrls(['/images/6.jpg.webp']);
-    setInclusionsText('Driver (guide & photographer), Fuel, Pick-up / drop-off');
+    setInclusionsText('Driver (guide & photographer), Pick-up / drop-off');
     setStops([]);
     setIsFeatured(false);
     setIsPublished(true);

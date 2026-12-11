@@ -89,7 +89,7 @@ export function PortalLayout({ mode }: PortalLayoutProps) {
   }
 
   return (
-    <div className="min-h-screen flex bg-surface text-on-surface">
+    <div className="min-h-screen flex bg-transparent text-on-surface">
       <a
         href="#portal-main"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-xl focus:bg-tertiary-gold focus:px-4 focus:py-2.5 focus:text-sm focus:font-bold focus:text-primary"

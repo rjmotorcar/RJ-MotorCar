@@ -8,7 +8,6 @@ import {
   ChevronRight,
   Compass,
   Copy,
-  Images,
   MapPin,
   MessageCircle,
   Phone,
@@ -19,7 +18,6 @@ import { useBookingDraft } from '@/context/BookingDraftContext';
 import { useSiteSettings } from '@/context/SiteSettingsContext';
 import {
   fetchDiscounts,
-  fetchGallery,
   fetchNews,
   fetchSpots,
   fetchTours,
@@ -32,7 +30,37 @@ import { TiltCard3D } from '@/components/motion/TiltCard3D';
 import { VehicleCard } from '@/components/fleet/VehicleCard';
 import { Badge } from '@/components/ui/Badge';
 import { cn } from '@/lib/utils';
-import type { Discount, GalleryItem, NewsUpdate, Spot, TourPackage, Vehicle } from '@/types';
+import type { Discount, NewsUpdate, Spot, TourPackage, Vehicle } from '@/types';
+
+interface TrackScrollButtonsProps {
+  onPrev: () => void;
+  onNext: () => void;
+  labelPrefix: string;
+}
+
+/** Left and right controls for horizontal swipeable carousels. */
+function TrackScrollButtons({ onPrev, onNext, labelPrefix }: TrackScrollButtonsProps) {
+  return (
+    <div className="flex items-center gap-1.5">
+      <button
+        type="button"
+        onClick={onPrev}
+        aria-label={`Scroll ${labelPrefix} left`}
+        className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-outline-variant bg-surface-low text-primary shadow-xs hover:bg-surface-high"
+      >
+        <ChevronLeft size={17} />
+      </button>
+      <button
+        type="button"
+        onClick={onNext}
+        aria-label={`Scroll ${labelPrefix} right`}
+        className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-outline-variant bg-surface-low text-primary shadow-xs hover:bg-surface-high"
+      >
+        <ChevronRight size={17} />
+      </button>
+    </div>
+  );
+}
 
 export default function HomePage() {
   const { settings } = useSiteSettings();
@@ -42,7 +70,6 @@ export default function HomePage() {
 
   const [vehicles, setVehicles] = useState<Vehicle[]>([]);
   const [tours, setTours] = useState<TourPackage[]>([]);
-  const [gallery, setGallery] = useState<GalleryItem[]>([]);
   const [spots, setSpots] = useState<Spot[]>([]);
   const [discounts, setDiscounts] = useState<Discount[]>([]);
   const [news, setNews] = useState<NewsUpdate[]>([]);
@@ -52,8 +79,9 @@ export default function HomePage() {
   const [heroTourSlug, setHeroTourSlug] = useState('');
   const [heroDate, setHeroDate] = useState(() => todayManilaISO());
   const [heroSceneIndex, setHeroSceneIndex] = useState(0);
+  const vehiclesTrackRef = useRef<HTMLDivElement>(null);
   const toursTrackRef = useRef<HTMLDivElement>(null);
-  const galleryTrackRef = useRef<HTMLDivElement>(null);
+  const spotsTrackRef = useRef<HTMLDivElement>(null);
 
   const heroScenes = useMemo<HeroScene[]>(() => {
     const base: HeroScene[] = [
@@ -91,19 +119,22 @@ export default function HomePage() {
     Promise.all([
       fetchVehicles(),
       fetchTours(),
-      fetchGallery(),
       fetchSpots(),
       fetchDiscounts(),
       fetchNews(),
-    ]).then(([v, t, g, sp, d, n]) => {
+    ]).then(([v, t, sp, d, n]) => {
       setVehicles(v);
       setTours(t);
-      setGallery(g.slice(0, 6));
-      setSpots(sp.slice(0, 8));
+      setSpots(sp);
       setDiscounts(d.slice(0, 2));
       setNews(n.slice(0, 2));
     });
   }, []);
+
+  const spotsWithPhotos = useMemo(
+    () => spots.filter((s) => Boolean(s.image_url?.trim())),
+    [spots]
+  );
 
   const selectedVehicle = useMemo(
     () => vehicles.find((v) => v.id === heroVehicleId) ?? vehicles[0],
@@ -477,28 +508,47 @@ export default function HomePage() {
         </section>
       )}
 
-      {/* Featured Vehicles */}
+      {/* Rental Fleet Horizontal Carousel */}
       {sec.vehicles && vehicles.length > 0 && (
         <section className="mx-auto max-w-7xl px-4 sm:px-6 space-y-5">
-          <div className="flex items-end justify-between gap-4">
+          <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <h2 className="font-display text-2xl font-semibold text-primary sm:text-3xl">
                 Rental Fleet
               </h2>
-              <p className="text-sm text-muted">Cars, vans, and motorbikes ready across Bohol.</p>
+              <p className="text-sm text-muted">
+                All {vehicles.length} cars, vans, and motorbikes ready across Bohol · fuel not included.
+              </p>
             </div>
-            <Link
-              to="/vehicles"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-secondary hover:underline whitespace-nowrap"
-            >
-              <span>View all</span>
-              <ArrowRight size={16} aria-hidden="true" />
-            </Link>
+            <div className="flex items-center gap-2">
+              {vehicles.length > 1 && (
+                <TrackScrollButtons
+                  onPrev={() => scrollTrackBy(vehiclesTrackRef.current, -1)}
+                  onNext={() => scrollTrackBy(vehiclesTrackRef.current, 1)}
+                  labelPrefix="rental fleet"
+                />
+              )}
+              <Link
+                to="/vehicles"
+                className="inline-flex items-center gap-1.5 pl-1 text-sm font-semibold text-secondary hover:underline whitespace-nowrap"
+              >
+                <span>View all</span>
+                <ArrowRight size={16} aria-hidden="true" />
+              </Link>
+            </div>
           </div>
 
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {vehicles.slice(0, 3).map((v) => (
-              <VehicleCard key={v.id} vehicle={v} headingLevel="h3" ctaMode="link" />
+          <div
+            ref={vehiclesTrackRef}
+            className="flex gap-5 overflow-x-auto pb-2 snap-x snap-mandatory touch-pan-x floating-nav-scroll"
+          >
+            {vehicles.map((v) => (
+              <div
+                key={v.id}
+                className="w-[84%] shrink-0 snap-start sm:w-[calc((100%-1.25rem)/2)] lg:w-[calc((100%-2.5rem)/3)]"
+              >
+                <VehicleCard vehicle={v} headingLevel="h3" ctaMode="link" />
+              </div>
             ))}
           </div>
         </section>
@@ -513,29 +563,16 @@ export default function HomePage() {
                 Bohol Tour Packages
               </h2>
               <p className="text-sm text-muted">
-                All {tours.length} private tours with driver-guide, fuel, and pick-up.
+                All {tours.length} private tours with driver-guide and pick-up · fuel not included.
               </p>
             </div>
             <div className="flex items-center gap-2">
               {tours.length > 1 && (
-                <div className="flex items-center gap-1.5">
-                  <button
-                    type="button"
-                    onClick={() => scrollTrackBy(toursTrackRef.current, -1)}
-                    aria-label="Scroll tours left"
-                    className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-outline-variant bg-surface-low text-primary shadow-xs hover:bg-surface-high"
-                  >
-                    <ChevronLeft size={17} />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => scrollTrackBy(toursTrackRef.current, 1)}
-                    aria-label="Scroll tours right"
-                    className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-outline-variant bg-surface-low text-primary shadow-xs hover:bg-surface-high"
-                  >
-                    <ChevronRight size={17} />
-                  </button>
-                </div>
+                <TrackScrollButtons
+                  onPrev={() => scrollTrackBy(toursTrackRef.current, -1)}
+                  onNext={() => scrollTrackBy(toursTrackRef.current, 1)}
+                  labelPrefix="tours"
+                />
               )}
               <Link
                 to="/tours"
@@ -593,103 +630,45 @@ export default function HomePage() {
         </section>
       )}
 
-      {/* Gallery Preview Strip */}
-      {sec.gallery && gallery.length > 0 && (
+      {/* Places to Visit Horizontal Carousel */}
+      {sec.spots && spotsWithPhotos.length > 0 && (
         <section className="mx-auto max-w-7xl px-4 sm:px-6 space-y-5">
           <div className="flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <h2 className="font-display text-2xl font-semibold text-primary sm:text-3xl">
-                Fleet &amp; Destinations Gallery
-              </h2>
-              <p className="text-sm text-muted">Swipe through our vehicles, boats, and Bohol sights.</p>
-            </div>
-            <div className="flex items-center gap-2">
-              {gallery.length > 1 && (
-                <div className="flex items-center gap-1.5">
-                  <button
-                    type="button"
-                    onClick={() => scrollTrackBy(galleryTrackRef.current, -1)}
-                    aria-label="Scroll gallery left"
-                    className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-outline-variant bg-surface-low text-primary shadow-xs hover:bg-surface-high"
-                  >
-                    <ChevronLeft size={17} />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => scrollTrackBy(galleryTrackRef.current, 1)}
-                    aria-label="Scroll gallery right"
-                    className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-outline-variant bg-surface-low text-primary shadow-xs hover:bg-surface-high"
-                  >
-                    <ChevronRight size={17} />
-                  </button>
-                </div>
-              )}
-              <Link
-                to="/gallery"
-                className="inline-flex items-center gap-1.5 pl-1 text-sm font-semibold text-secondary hover:underline whitespace-nowrap"
-              >
-                <Images size={15} aria-hidden="true" />
-                <span>Open 3D Gallery</span>
-              </Link>
-            </div>
-          </div>
-
-          <div
-            ref={galleryTrackRef}
-            className="flex gap-4 overflow-x-auto pb-2 snap-x snap-mandatory touch-pan-x floating-nav-scroll"
-          >
-            {gallery.map((item) => (
-              <Link
-                key={item.id}
-                to={`/gallery?category=${item.category}`}
-                className="floating-card floating-card-interactive snap-start shrink-0 w-64 sm:w-72 overflow-hidden p-3"
-              >
-                <div className="aspect-4/3 overflow-hidden rounded-xl bg-surface-high mb-2">
-                  <img
-                    src={item.image_url}
-                    alt={item.title}
-                    width={480}
-                    height={360}
-                    loading="lazy"
-                    className="h-full w-full object-cover"
-                  />
-                </div>
-                <p className="truncate text-sm font-bold text-primary">{item.title}</p>
-                {item.caption && <p className="truncate text-xs text-muted">{item.caption}</p>}
-              </Link>
-            ))}
-          </div>
-        </section>
-      )}
-
-      {/* Spots Preview */}
-      {sec.spots && spots.length > 0 && (
-        <section className="mx-auto max-w-7xl px-4 sm:px-6 space-y-5">
-          <div className="flex items-end justify-between gap-4">
             <div>
               <h2 className="font-display text-2xl font-semibold text-primary sm:text-3xl">
                 Places to Visit
               </h2>
               <p className="text-sm text-muted">Top Bohol stops you can pair with any rental.</p>
             </div>
-            <Link
-              to="/spots"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-secondary hover:underline"
-            >
-              <span>All spots</span>
-              <ArrowRight size={16} aria-hidden="true" />
-            </Link>
+            <div className="flex items-center gap-2">
+              {spotsWithPhotos.length > 1 && (
+                <TrackScrollButtons
+                  onPrev={() => scrollTrackBy(spotsTrackRef.current, -1)}
+                  onNext={() => scrollTrackBy(spotsTrackRef.current, 1)}
+                  labelPrefix="places to visit"
+                />
+              )}
+              <Link
+                to="/spots"
+                className="inline-flex items-center gap-1.5 pl-1 text-sm font-semibold text-secondary hover:underline whitespace-nowrap"
+              >
+                <span>All spots</span>
+                <ArrowRight size={16} aria-hidden="true" />
+              </Link>
+            </div>
           </div>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {spots
-              .filter((s) => Boolean(s.image_url?.trim()))
-              .slice(0, 8)
-              .map((s) => (
-                <Link
-                  key={s.id}
-                  to="/spots"
-                  className="floating-card floating-card-interactive overflow-hidden p-3 block"
-                >
+
+          <div
+            ref={spotsTrackRef}
+            className="flex gap-5 overflow-x-auto pb-2 snap-x snap-mandatory touch-pan-x floating-nav-scroll"
+          >
+            {spotsWithPhotos.map((s) => (
+              <Link
+                key={s.id}
+                to="/spots"
+                className="block w-[84%] shrink-0 snap-start sm:w-[calc((100%-1.25rem)/2)] lg:w-[calc((100%-3.75rem)/4)]"
+              >
+                <TiltCard3D className="h-full overflow-hidden p-3 flex flex-col">
                   <div className="aspect-4/3 overflow-hidden rounded-xl bg-surface-high mb-2.5">
                     <img
                       src={s.image_url}
@@ -702,8 +681,9 @@ export default function HomePage() {
                   </div>
                   <p className="text-xs font-semibold text-secondary">{s.municipality}</p>
                   <h3 className="text-sm font-bold text-primary truncate">{s.name}</h3>
-                </Link>
-              ))}
+                </TiltCard3D>
+              </Link>
+            ))}
           </div>
         </section>
       )}

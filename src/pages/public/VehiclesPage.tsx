@@ -44,7 +44,7 @@ export default function VehiclesPage() {
             Vehicles for Rent
           </h1>
           <p className="text-sm text-muted">
-            Self-drive cars, vans with driver, and motorbikes across Bohol.
+            Self-drive cars, vans with driver, and motorbikes across Bohol · fuel not included.
           </p>
         </div>
         <div className="flex flex-wrap gap-2">

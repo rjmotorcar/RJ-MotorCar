@@ -62,7 +62,7 @@ export function PublicLayout() {
   }, [navLinks, portalPath, user]);
 
   return (
-    <div className="min-h-screen flex flex-col overflow-x-clip bg-surface text-on-surface">
+    <div className="min-h-screen flex flex-col overflow-x-clip bg-transparent text-on-surface">
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-xl focus:bg-tertiary-gold focus:px-4 focus:py-2.5 focus:text-sm focus:font-bold focus:text-primary focus:shadow-lg"
@@ -70,24 +70,24 @@ export function PublicLayout() {
         Skip to content
       </a>
 
-      <header className="sticky top-0 z-30 border-b border-outline-variant/80 bg-surface-low/88 backdrop-blur-xl">
+      <header className="public-header-surface sticky top-0 z-30">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2.5 px-3.5 sm:gap-4 sm:px-6">
           <Link
             to="/"
-            className="flex min-w-0 items-center gap-2.5 sm:gap-3 rounded-xl py-1 focus-visible:outline-secondary"
+            className="flex min-w-0 items-center gap-2.5 sm:gap-3 rounded-xl py-1 focus-visible:outline-tertiary-gold"
           >
             <img
               src="/images/official-logo.jpg"
               alt=""
               width={40}
               height={40}
-              className="h-9 w-9 sm:h-10 sm:w-10 shrink-0 rounded-full object-cover border border-outline-variant shadow-xs"
+              className="h-9 w-9 sm:h-10 sm:w-10 shrink-0 rounded-full object-cover border border-white/30 shadow-sm"
             />
             <div className="min-w-0">
-              <p className="truncate text-sm sm:text-base font-bold leading-tight text-primary">
+              <p className="truncate text-sm sm:text-base font-bold leading-tight text-white">
                 {settings.business_name}
               </p>
-              <p className="truncate text-[11px] font-medium text-muted">
+              <p className="truncate text-[11px] font-medium text-white/75">
                 {settings.tagline}
               </p>
             </div>
@@ -101,10 +101,10 @@ export function PublicLayout() {
                 end={item.end}
                 className={({ isActive }) =>
                   cn(
-                    'rounded-full px-3.5 py-2 text-sm font-semibold transition-colors whitespace-nowrap',
+                    'rounded-full px-3.5 py-2 text-sm font-semibold transition-colors whitespace-nowrap focus-visible:outline-tertiary-gold',
                     isActive
-                      ? 'bg-primary-container text-on-primary-container'
-                      : 'text-muted hover:bg-surface-high hover:text-primary'
+                      ? 'bg-secondary text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_4px_12px_rgba(13,148,136,0.4)]'
+                      : 'text-white/80 hover:bg-white/12 hover:text-white'
                   )
                 }
               >
@@ -113,11 +113,13 @@ export function PublicLayout() {
             ))}
           </nav>
 
-          <div className="flex shrink-0 items-center gap-2">
-            {user && <NotificationBell />}
+          <div className={cn('flex shrink-0 items-center gap-2', !user && 'hidden lg:flex')}>
+            {user && (
+              <NotificationBell className="border-white/25 bg-white/12 text-white hover:border-white/45 hover:bg-white/20" />
+            )}
             <Link
               to={portalPath}
-              className="floating-control inline-flex h-9 sm:h-10 items-center gap-1.5 sm:gap-2 rounded-full bg-secondary px-3 sm:px-4 text-xs sm:text-sm font-semibold text-white hover:bg-secondary/92 whitespace-nowrap"
+              className="floating-control hidden lg:inline-flex h-10 items-center gap-2 rounded-full border border-white/20 bg-secondary px-4 text-sm font-semibold text-white hover:bg-secondary/90 whitespace-nowrap focus-visible:outline-tertiary-gold"
             >
               {user ? (
                 <LayoutDashboard size={16} aria-hidden="true" />
