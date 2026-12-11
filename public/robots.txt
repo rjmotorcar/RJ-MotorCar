@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /account
+Disallow: /book
+Disallow: /my-bookings
+Disallow: /notifications
+Disallow: /profile

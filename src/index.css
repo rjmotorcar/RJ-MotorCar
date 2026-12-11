@@ -1,0 +1,232 @@
+@import "tailwindcss";
+
+:root {
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-display: 'Fraunces', Georgia, serif;
+
+  /* Material Design 3 Tonal Color Tokens — Bohol Coastal Motoring */
+  --md-primary: #0f2942;
+  --md-on-primary: #ffffff;
+  --md-primary-container: #d6e4f2;
+  --md-on-primary-container: #0b1f33;
+
+  --md-secondary: #0d9488;
+  --md-on-secondary: #ffffff;
+  --md-secondary-container: #ccfbf1;
+  --md-on-secondary-container: #064e48;
+
+  --md-tertiary: #8a6000;
+  --md-tertiary-gold: #d4af37;
+  --md-tertiary-container: #fef3c7;
+  --md-on-tertiary-container: #5c3d04;
+
+  --md-surface: #f4f7fa;
+  --md-surface-low: #ffffff;
+  --md-surface-high: #e7edf3;
+  --md-surface-highest: #dae3ec;
+  --md-on-surface: #12202e;
+  --md-muted: #4e6073;
+  --md-outline: #9db0c3;
+  --md-outline-variant: #d5dfe8;
+
+  --md-error: #b91c1c;
+  --md-error-container: #fee2e2;
+
+  /* 3D Tactile Multi-Stage Elevation Shadows */
+  --shadow-card:
+    0 1px 2px rgba(15, 41, 66, 0.06),
+    0 10px 24px -8px rgba(15, 41, 66, 0.12),
+    0 20px 40px -20px rgba(13, 148, 136, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+
+  --shadow-card-hover:
+    0 4px 10px rgba(15, 41, 66, 0.1),
+    0 18px 36px -10px rgba(15, 41, 66, 0.2),
+    0 28px 56px -18px rgba(212, 175, 55, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.98);
+
+  --shadow-control:
+    0 1px 2px rgba(15, 41, 66, 0.08),
+    0 8px 16px -6px rgba(13, 148, 136, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65);
+
+  --shadow-modal:
+    0 24px 56px -12px rgba(11, 31, 51, 0.36),
+    0 0 0 1px rgba(255, 255, 255, 0.24);
+
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@theme inline {
+  --color-primary: var(--md-primary);
+  --color-on-primary: var(--md-on-primary);
+  --color-primary-container: var(--md-primary-container);
+  --color-on-primary-container: var(--md-on-primary-container);
+
+  --color-secondary: var(--md-secondary);
+  --color-on-secondary: var(--md-on-secondary);
+  --color-secondary-container: var(--md-secondary-container);
+  --color-on-secondary-container: var(--md-on-secondary-container);
+
+  --color-tertiary: var(--md-tertiary);
+  --color-tertiary-gold: var(--md-tertiary-gold);
+  --color-tertiary-container: var(--md-tertiary-container);
+  --color-on-tertiary-container: var(--md-on-tertiary-container);
+
+  --color-surface: var(--md-surface);
+  --color-surface-low: var(--md-surface-low);
+  --color-surface-high: var(--md-surface-high);
+  --color-surface-highest: var(--md-surface-highest);
+  --color-on-surface: var(--md-on-surface);
+  --color-muted: var(--md-muted);
+  --color-outline: var(--md-outline);
+  --color-outline-variant: var(--md-outline-variant);
+
+  --font-sans: var(--font-sans);
+  --font-display: var(--font-display);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--md-surface);
+    color: var(--md-on-surface);
+    font-family: var(--font-sans);
+    line-height: 1.55;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: var(--md-primary);
+    text-wrap: balance;
+    letter-spacing: -0.02em;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--md-secondary);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: rgba(13, 148, 136, 0.2);
+    color: var(--md-primary);
+  }
+}
+
+@layer components {
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .tabular-nums-ui {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Material Design 3 Elevated Surface + 3D Depth */
+  .floating-card {
+    background-color: rgba(255, 255, 255, 0.92);
+    border: 1px solid var(--md-outline-variant);
+    border-radius: 20px;
+    box-shadow: var(--shadow-card);
+    backdrop-filter: blur(14px) saturate(120%);
+    -webkit-backdrop-filter: blur(14px) saturate(120%);
+  }
+
+  .floating-card-interactive {
+    transition:
+      transform 220ms var(--ease-spring),
+      box-shadow 220ms var(--ease-spring),
+      border-color 200ms ease,
+      background-color 200ms ease;
+    will-change: transform, box-shadow;
+  }
+
+  .floating-card-interactive:hover {
+    transform: translateY(-5px) scale(1.006);
+    border-color: rgba(13, 148, 136, 0.45);
+    box-shadow: var(--shadow-card-hover);
+    background-color: rgba(255, 255, 255, 0.99);
+  }
+
+  .floating-card-interactive:active {
+    transform: translateY(-1px) scale(0.994);
+    transition-duration: 100ms;
+  }
+
+  /* Tactile 3D Pill & Button Controls */
+  .floating-control {
+    box-shadow: var(--shadow-control);
+    transition:
+      transform 180ms var(--ease-spring),
+      box-shadow 180ms var(--ease-spring),
+      background-color 160ms ease,
+      border-color 160ms ease;
+  }
+
+  .floating-control:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-card);
+  }
+
+  .floating-control:active:not(:disabled) {
+    transform: translateY(1px) scale(0.97);
+  }
+
+  /* Floating Mobile Bottom Navigation Island */
+  .floating-mobile-nav {
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    background-color: rgba(15, 41, 66, 0.88);
+    box-shadow:
+      0 14px 34px -8px rgba(11, 31, 51, 0.46),
+      0 4px 10px -2px rgba(11, 31, 51, 0.25),
+      inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(18px) saturate(135%);
+    -webkit-backdrop-filter: blur(18px) saturate(135%);
+  }
+
+  .floating-nav-scroll {
+    scrollbar-width: none;
+  }
+  .floating-nav-scroll::-webkit-scrollbar {
+    display: none;
+  }
+
+  .modal-surface {
+    box-shadow: var(--shadow-modal);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .floating-card-interactive,
+  .floating-control {
+    transition: none;
+  }
+
+  .floating-card-interactive:hover,
+  .floating-card-interactive:active,
+  .floating-control:hover:not(:disabled),
+  .floating-control:active:not(:disabled) {
+    transform: none;
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "skills": {
+    "21st-ai": {
+      "commit": "52e87d817408de4b3cac50e75430cf949ffe06ca",
+      "computedHash": "dab807627cd56683f03a95d922d2ff7654d24489dfab5f9a7fd1fc498b555e00",
+      "skillPath": "skills/21st-ai/SKILL.md",
+      "source": "21st-dev/skill",
+      "sourceType": "github"
+    },
+    "21st-cli-use": {
+      "commit": "52e87d817408de4b3cac50e75430cf949ffe06ca",
+      "computedHash": "042eca7c0b1b3213ab95b7ff040998ade60e6eecaa4413a3347b0347e270b70d",
+      "skillPath": "skills/21st-cli-use/SKILL.md",
+      "source": "21st-dev/skill",
+      "sourceType": "github"
+    },
+    "21st-design-sync": {
+      "commit": "52e87d817408de4b3cac50e75430cf949ffe06ca",
+      "computedHash": "a11b0bc20e4c0b0b87c2780a0e4f89517f217ac542b77157aa8e36216f1aa270",
+      "skillPath": "skills/21st-design-sync/SKILL.md",
+      "source": "21st-dev/skill",
+      "sourceType": "github"
+    },
+    "21st-registry": {
+      "commit": "52e87d817408de4b3cac50e75430cf949ffe06ca",
+      "computedHash": "b0a725aa96c1d40f45c2b0ef4f2d56acaac17faadc91ffe4cf4519025b595c7c",
+      "skillPath": "skills/21st-registry/SKILL.md",
+      "source": "21st-dev/skill",
+      "sourceType": "github"
+    },
+    "21st-ui-build": {
+      "commit": "52e87d817408de4b3cac50e75430cf949ffe06ca",
+      "computedHash": "ff9971d925c7b630ed8387c30fbc173b4eb9d32a5bcf4d42dfd446204eeadddd",
+      "skillPath": "skills/21st-ui-build/SKILL.md",
+      "source": "21st-dev/skill",
+      "sourceType": "github"
+    },
+    "21st-ui-explore": {
+      "commit": "52e87d817408de4b3cac50e75430cf949ffe06ca",
+      "computedHash": "1807738c152196637e970888237a6275d9bee05c1c02488c01c0c2d653524556",
+      "skillPath": "skills/21st-ui-explore/SKILL.md",
+      "source": "21st-dev/skill",
+      "sourceType": "github"
+    },
+    "21st-ui-reference": {
+      "commit": "52e87d817408de4b3cac50e75430cf949ffe06ca",
+      "computedHash": "77f678fd3bbe9fad7974440c7f2ef79dd06c21190a73bd1026f6d378a6c25186",
+      "skillPath": "skills/21st-ui-reference/SKILL.md",
+      "source": "21st-dev/skill",
+      "sourceType": "github"
+    },
+    "21st-ui-review": {
+      "commit": "52e87d817408de4b3cac50e75430cf949ffe06ca",
+      "computedHash": "61b0c6c12ddbd9de90ec72e664ca6c2ebbc33e7de9dd57242c6a18979d256ecf",
+      "skillPath": "skills/21st-ui-review/SKILL.md",
+      "source": "21st-dev/skill",
+      "sourceType": "github"
+    },
+    "21st-video": {
+      "commit": "52e87d817408de4b3cac50e75430cf949ffe06ca",
+      "computedHash": "52af380739ee682ff7e574911cb1f712369ae413fda9c717130e345224bd58e4",
+      "skillPath": "skills/21st-video/SKILL.md",
+      "source": "21st-dev/skill",
+      "sourceType": "github"
+    },
+    "a11y-debugging": {
+      "commit": "eed66ae3859a5f93dfa2d150001358482dbd7c62",
+      "computedHash": "33fb461ea10c82386a187c6ee18baf99dd09b0edf2df4a91adf3649df2b27458",
+      "skillPath": "skills/a11y-debugging/SKILL.md",
+      "source": "ChromeDevTools/chrome-devtools-mcp",
+      "sourceType": "github"
+    },
+    "framer-motion-animator": {
+      "commit": "79ea6af485698b31060b63f0066f712560757b29",
+      "computedHash": "2f47c7af86096e9fe96c15d4e9e0b5e3462dcd549796402366e62343e4884c32",
+      "skillPath": "frontend/framer-motion-animator/SKILL.md",
+      "source": "patricio0312rev/skills",
+      "sourceType": "github"
+    },
+    "frontend-design": {
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "computedHash": "83485963700bcf11d5bf78118facb301676b69d918fee2e45a95e7f1a2840f6c",
+      "skillPath": "skills/frontend-design/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github"
+    },
+    "material-3": {
+      "commit": "14385f2bf3804d8779f8b4db2604211f1e70b4c1",
+      "computedHash": "eb072deb6fb42a9e3ce1853ffd8420adb99dfbe1d6327bc22c5ad47edb77f56c",
+      "skillPath": "skills/material-3/SKILL.md",
+      "source": "hamen/material-3-skill",
+      "sourceType": "github"
+    },
+    "modern-web-guidance": {
+      "commit": "583b65a74d801452949eee62242c1e432b804b1e",
+      "computedHash": "43dcfbde51ea1f9a77ba9bc5ff3ab80bd7326fcc3a2551e0a06b8e99643f0fbd",
+      "skillPath": "skills/modern-web-guidance/SKILL.md",
+      "source": "GoogleChrome/modern-web-guidance",
+      "sourceType": "github"
+    },
+    "motion": {
+      "commit": "293de53a125d2f1626a5a315fe33d99b0b5349a6",
+      "computedHash": "3a6d5fb4a08f1bedb937151882e4818e551a20b49359092b7b370d2a0729147e",
+      "skillPath": "plugins/motion/skills/motion/SKILL.md",
+      "source": "motiondivision/ai-kit",
+      "sourceType": "github"
+    },
+    "supabase-postgres-best-practices": {
+      "commit": "c9be0e931b7930f7d02126d04774d904c381e7d7",
+      "computedHash": "3eb972c2d7c818e544e35cc33ea8d7147d4d78ae08142ef40037b0fbac7a2505",
+      "skillPath": "skills/supabase-postgres-best-practices/SKILL.md",
+      "source": "supabase/agent-skills",
+      "sourceType": "github"
+    },
+    "tailwind-v4-shadcn": {
+      "commit": "14966c3024f48eea0386eb970b230ea0f4bebd33",
+      "computedHash": "c7432deb64737b2c3294c771fccff92bc0b7849247a6132581ade27ef4800445",
+      "skillPath": "plugins/tailwind-v4-shadcn/skills/tailwind-v4-shadcn/SKILL.md",
+      "source": "secondsky/claude-skills",
+      "sourceType": "github"
+    },
+    "vercel-react-best-practices": {
+      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "computedHash": "7991ed4fbecdac23f47c1a40c243e00a212a9e7f3604db93959b3ae11dffe299",
+      "skillPath": "skills/react-best-practices/SKILL.md",
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github"
+    },
+    "web-design-guidelines": {
+      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "computedHash": "5994e4cfd86144903d2ba750f862b9e36af15e3297aac983679e347b99f6cb71",
+      "skillPath": "skills/web-design-guidelines/SKILL.md",
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
