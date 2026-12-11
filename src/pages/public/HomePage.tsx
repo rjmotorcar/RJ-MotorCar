@@ -8,7 +8,6 @@ import {
   ChevronRight,
   Compass,
   Copy,
-  MapPin,
   MessageCircle,
   Phone,
   Sparkles,
@@ -215,11 +214,6 @@ export default function HomePage() {
             {/* Left Copy + Quick Start Booking Bar */}
             <div className="min-w-0 lg:col-span-7 space-y-5">
               <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs font-semibold text-white/85">
-                <span className="inline-flex items-center gap-1.5">
-                  <span className="h-2 w-2 rounded-full bg-tertiary-gold" aria-hidden="true" />
-                  <MapPin size={13} className="text-tertiary-gold" aria-hidden="true" />
-                  Calape &amp; Tagbilaran City, Bohol
-                </span>
                 <a
                   href={`tel:${settings.primary_phone}`}
                   className="inline-flex items-center gap-1.5 text-white tabular-nums-ui hover:text-tertiary-gold transition-colors"
