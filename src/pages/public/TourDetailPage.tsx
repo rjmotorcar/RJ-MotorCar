@@ -180,9 +180,13 @@ export default function TourDetailPage() {
         <div className="min-w-0 lg:col-span-6 space-y-4">
           <div className="floating-card p-5 sm:p-6 space-y-4">
             <div>
-              <Badge tone="secondary" className="mb-2">
-                {tour.kind === 'boat' ? 'Private Boat Package' : 'Private Transport Tour'}
-              </Badge>
+              <div className="flex flex-wrap items-center gap-2 mb-2">
+                <Badge tone="secondary">
+                  {tour.kind === 'boat' ? 'Private Boat Package' : 'Private Transport Tour'}
+                </Badge>
+                {tour.duration_label && <Badge tone="neutral">{tour.duration_label}</Badge>}
+                {tour.badge_label && <Badge tone="tertiary">{tour.badge_label}</Badge>}
+              </div>
               <h1 className="font-display text-2xl sm:text-3xl font-semibold text-primary">
                 {tour.name}
               </h1>
@@ -200,6 +204,25 @@ export default function TourDetailPage() {
                 </span>
               ))}
             </div>
+
+            <details className="rounded-2xl border border-outline-variant bg-surface px-3.5 py-2.5 text-xs">
+              <summary className="cursor-pointer font-bold text-primary select-none">
+                What’s Included / Excluded
+              </summary>
+              <div className="mt-2 space-y-1 text-muted leading-relaxed">
+                <p>
+                  <strong className="text-secondary">Included:</strong>{' '}
+                  {tour.inclusions.join(', ')}
+                </p>
+                <p>
+                  <strong className="text-tertiary">Excluded:</strong>{' '}
+                  {tour.exclusions_note ||
+                    (tour.kind === 'boat'
+                      ? 'Island meals and optional gear/activity fees unless selected below.'
+                      : 'Fuel, entrance & environmental fees, and meals (paid directly at stops).')}
+                </p>
+              </div>
+            </details>
 
             <TourRateCalculator tour={tour} />
           </div>

@@ -47,14 +47,14 @@ export default function VehiclesPage() {
             Self-drive cars, vans with driver, and motorbikes across Bohol · fuel not included.
           </p>
         </div>
-        <div className="flex flex-wrap gap-2">
+        <div className="min-w-0 w-full sm:w-auto flex items-center gap-1.5 overflow-x-auto pb-1 touch-pan-x floating-nav-scroll sm:flex-wrap sm:overflow-visible sm:pb-0">
           {(['all', 'self_drive', 'with_driver'] as const).map((m) => (
             <button
               key={m}
               type="button"
               onClick={() => setModeFilter(m)}
               className={cn(
-                'h-9 rounded-full border px-3.5 text-xs font-semibold transition-colors',
+                'h-8 sm:h-9 shrink-0 rounded-full border px-3.5 text-xs font-semibold whitespace-nowrap transition-colors',
                 modeFilter === m
                   ? 'border-secondary bg-secondary text-white'
                   : 'border-outline-variant bg-surface-low text-primary hover:bg-surface-high'
@@ -66,14 +66,14 @@ export default function VehiclesPage() {
         </div>
       </div>
 
-      <div className="flex flex-wrap gap-2">
+      <div className="flex items-center gap-1.5 overflow-x-auto pb-1 touch-pan-x floating-nav-scroll sm:flex-wrap sm:overflow-visible sm:pb-0">
         {CATEGORIES.map((c) => (
           <button
             key={c.value}
             type="button"
             onClick={() => setCategory(c.value)}
             className={cn(
-              'h-10 rounded-full px-4 text-sm font-semibold transition-colors',
+              'h-8 sm:h-9 shrink-0 rounded-full px-3.5 text-xs sm:text-sm font-semibold whitespace-nowrap transition-colors',
               category === c.value
                 ? 'bg-primary text-white shadow-xs'
                 : 'bg-surface-low border border-outline-variant text-primary hover:bg-surface-high'
@@ -100,39 +100,37 @@ export default function VehiclesPage() {
           {filtered.map((v) => (
             <VehicleCard key={v.id} vehicle={v} headingLevel="h2" ctaMode="button" />
           ))}
-
-          {filtered.length >= 5 && filtered.length % 3 === 2 && (
-            <div className="floating-card flex flex-col justify-between bg-surface-high/65 p-5 sm:p-6">
-              <div className="space-y-2.5">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-primary-container px-2.5 py-1 text-[11px] font-semibold text-on-primary-container">
-                  <MapPin size={12} aria-hidden="true" />
-                  Custom Pickup &amp; Multi-Day
-                </span>
-                <h2 className="text-lg font-bold leading-snug text-primary">
-                  Need airport transfer or a custom fleet quote?
-                </h2>
-                <p className="text-xs leading-relaxed text-muted">
-                  Ask our Tagbilaran &amp; Calape dispatch team for port pickups, multi-day deals, or group itineraries.
-                </p>
-              </div>
-              <div className="mt-5 flex flex-wrap gap-2 border-t border-outline-variant/70 pt-4">
-                <Link
-                  to="/book"
-                  className="floating-control inline-flex h-10 items-center rounded-full bg-primary px-4 text-xs font-semibold text-white hover:bg-primary/92"
-                >
-                  Request Booking
-                </Link>
-                <Link
-                  to="/about"
-                  className="inline-flex h-10 items-center rounded-full border border-outline-variant bg-surface-low px-4 text-xs font-semibold text-primary hover:bg-surface-high"
-                >
-                  About &amp; Hubs
-                </Link>
-              </div>
-            </div>
-          )}
         </div>
       )}
+
+      <div className="relative overflow-hidden rounded-[22px] border border-primary/20 bg-primary p-5 sm:p-6 text-white shadow-[var(--shadow-card)] flex flex-wrap items-center justify-between gap-4">
+        <div className="space-y-1.5 max-w-xl">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-2.5 py-0.5 text-[11px] font-semibold text-tertiary-gold">
+            <MapPin size={12} aria-hidden="true" />
+            Custom Pickup &amp; Multi-Day
+          </span>
+          <h2 className="font-display text-xl font-semibold text-white">
+            Need Airport Transfer or Multi-Day Rates?
+          </h2>
+          <p className="text-xs text-white/80">
+            Ask our Tagbilaran &amp; Calape dispatch team for Panglao Airport transfers, seaport pickups, or multi-day rentals.
+          </p>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          <Link
+            to="/book"
+            className="floating-control inline-flex h-10 items-center rounded-full bg-secondary px-4 text-xs font-semibold text-white hover:bg-secondary/92"
+          >
+            Request Quote
+          </Link>
+          <Link
+            to="/about"
+            className="inline-flex h-10 items-center rounded-full border border-white/25 bg-white/10 px-4 text-xs font-semibold text-white hover:bg-white/20"
+          >
+            Our Hubs
+          </Link>
+        </div>
+      </div>
     </div>
   );
 }

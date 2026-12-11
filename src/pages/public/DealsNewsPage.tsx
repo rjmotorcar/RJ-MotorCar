@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
-import { Copy, Newspaper, Pin, Tag } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
+import { ArrowRight, Copy, Newspaper, Pin, Tag } from 'lucide-react';
+import { useBookingDraft } from '@/context/BookingDraftContext';
 import { useSiteSettings } from '@/context/SiteSettingsContext';
 import { fetchDiscounts, fetchNews } from '@/services/catalogService';
 import { formatPeso } from '@/lib/currency';
@@ -10,6 +12,8 @@ import type { Discount, NewsUpdate } from '@/types';
 
 export default function DealsNewsPage() {
   const { settings } = useSiteSettings();
+  const { saveDraft } = useBookingDraft();
+  const navigate = useNavigate();
   const sec = settings.public_sections;
 
   const [discounts, setDiscounts] = useState<Discount[]>([]);
@@ -76,18 +80,85 @@ export default function DealsNewsPage() {
                       </p>
                     )}
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => copyCode(d.code)}
-                    className="floating-control inline-flex h-10 shrink-0 items-center gap-2 rounded-full bg-primary px-4 text-xs font-bold text-white"
-                  >
-                    <Copy size={14} aria-hidden="true" />
-                    <span>{copiedCode === d.code ? 'Copied' : d.code}</span>
-                  </button>
+                  <div className="flex flex-wrap items-center gap-2 shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => copyCode(d.code)}
+                      className="floating-control inline-flex h-10 items-center gap-2 rounded-full bg-primary px-4 text-xs font-bold text-white"
+                    >
+                      <Copy size={14} aria-hidden="true" />
+                      <span>{copiedCode === d.code ? 'Copied' : d.code}</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        saveDraft({
+                          serviceType: d.applies_to === 'vehicle' ? 'vehicle' : 'tour',
+                          promoCode: d.code,
+                        });
+                        navigate('/book');
+                      }}
+                      className="floating-control inline-flex h-10 items-center gap-1.5 rounded-full bg-secondary px-4 text-xs font-semibold text-white hover:bg-secondary/92"
+                    >
+                      <span>Apply &amp; Book</span>
+                      <ArrowRight size={14} aria-hidden="true" />
+                    </button>
+                  </div>
                 </div>
               ))}
             </div>
           )}
+        </section>
+      )}
+
+      {sec.deals && settings.home_content.multi_day_combos.length > 0 && (
+        <section className="space-y-4">
+          <div className="flex items-center gap-2">
+            <Tag size={18} className="text-secondary" aria-hidden="true" />
+            <h2 className="text-xl font-bold text-primary">Multi-Day Bohol Combos</h2>
+          </div>
+
+          <div className="grid gap-4 md:grid-cols-3">
+            {settings.home_content.multi_day_combos.map((combo) => (
+              <div
+                key={combo.id}
+                className="floating-card floating-card-interactive flex flex-col justify-between gap-3 p-5"
+              >
+                <div className="space-y-2">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-secondary">
+                      {combo.tag}
+                    </span>
+                    <Badge tone="tertiary">{combo.badge}</Badge>
+                  </div>
+                  <h3 className="text-lg font-bold text-primary">{combo.title}</h3>
+                  <p className="text-xs leading-relaxed text-muted">{combo.description}</p>
+                </div>
+
+                <div className="flex items-center justify-between gap-2 border-t border-outline-variant/65 pt-3">
+                  <p className="text-base font-extrabold text-primary tabular-nums-ui">
+                    {formatPeso(combo.price_centavos)}{' '}
+                    <span className="text-xs font-normal text-muted">{combo.price_unit}</span>
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      saveDraft({
+                        serviceType: 'tour',
+                        notes: `Combo Package Request: ${combo.title} (${combo.description})`,
+                        promoCode: combo.promo_code || undefined,
+                      });
+                      navigate('/book');
+                    }}
+                    className="floating-control inline-flex h-9 items-center gap-1 rounded-full bg-secondary px-3.5 text-xs font-semibold text-white hover:bg-secondary/92"
+                  >
+                    <span>Book Combo</span>
+                    <ArrowRight size={13} aria-hidden="true" />
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
         </section>
       )}
 

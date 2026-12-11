@@ -22,6 +22,9 @@ export default function AdminToursPage() {
   const [posterUrl, setPosterUrl] = useState<string | null>(null);
   const [galleryUrls, setGalleryUrls] = useState<string[]>(['/images/6.jpg.webp']);
   const [inclusionsText, setInclusionsText] = useState('');
+  const [durationLabel, setDurationLabel] = useState('8–9 Hours');
+  const [badgeLabel, setBadgeLabel] = useState('Driver-Guide & Photographer');
+  const [exclusionsNote, setExclusionsNote] = useState('');
   const [stops, setStops] = useState<TourStop[]>([]);
   const [isFeatured, setIsFeatured] = useState(false);
   const [isPublished, setIsPublished] = useState(true);
@@ -60,6 +63,9 @@ export default function AdminToursPage() {
     setPosterUrl(null);
     setGalleryUrls(['/images/6.jpg.webp']);
     setInclusionsText('Driver (guide & photographer), Pick-up / drop-off');
+    setDurationLabel('8–9 Hours');
+    setBadgeLabel('Driver-Guide & Photographer');
+    setExclusionsNote('Fuel, entrance fees, and meals (paid directly at stops).');
     setStops([]);
     setIsFeatured(false);
     setIsPublished(true);
@@ -76,6 +82,9 @@ export default function AdminToursPage() {
     setPosterUrl(t.poster_url ?? null);
     setGalleryUrls(t.gallery_urls?.length ? t.gallery_urls : [t.hero_image_url]);
     setInclusionsText(t.inclusions.join(', '));
+    setDurationLabel(t.duration_label || '');
+    setBadgeLabel(t.badge_label || '');
+    setExclusionsNote(t.exclusions_note || '');
     setStops(
       t.stops.map((s) => ({
         name: s.name,
@@ -118,6 +127,9 @@ export default function AdminToursPage() {
         hero_image_url: heroUrl.trim(),
         gallery_urls: cleanGallery.length ? cleanGallery : [heroUrl.trim()],
         inclusions,
+        duration_label: durationLabel.trim() || null,
+        badge_label: badgeLabel.trim() || null,
+        exclusions_note: exclusionsNote.trim() || null,
         stops: cleanedStops,
         is_featured: isFeatured,
         is_published: isPublished,
@@ -230,6 +242,7 @@ export default function AdminToursPage() {
                 <div className="min-w-0">
                   <div className="flex flex-wrap gap-1.5 mb-1.5">
                     <Badge tone="secondary">{t.kind}</Badge>
+                    {t.duration_label && <Badge tone="neutral">{t.duration_label}</Badge>}
                     <Badge tone="neutral">{t.tiers?.length ?? 0} tiers</Badge>
                     {!t.is_published && <Badge tone="danger">Hidden</Badge>}
                   </div>
@@ -343,6 +356,49 @@ export default function AdminToursPage() {
               value={inclusionsText}
               onChange={(e) => setInclusionsText(e.target.value)}
               className="h-10 w-full rounded-xl border border-outline-variant bg-surface px-3"
+            />
+          </div>
+
+          <div className="grid gap-3 sm:grid-cols-2">
+            <div>
+              <label htmlFor="tour-dur" className="block text-xs font-bold text-muted mb-1">
+                Duration Label
+              </label>
+              <input
+                id="tour-dur"
+                type="text"
+                placeholder="8–9 Hours / Full Day"
+                value={durationLabel}
+                onChange={(e) => setDurationLabel(e.target.value)}
+                className="h-10 w-full rounded-xl border border-outline-variant bg-surface px-3 text-xs"
+              />
+            </div>
+            <div>
+              <label htmlFor="tour-badge" className="block text-xs font-bold text-muted mb-1">
+                Highlight Badge
+              </label>
+              <input
+                id="tour-badge"
+                type="text"
+                placeholder="Driver-Guide & Photographer"
+                value={badgeLabel}
+                onChange={(e) => setBadgeLabel(e.target.value)}
+                className="h-10 w-full rounded-xl border border-outline-variant bg-surface px-3 text-xs"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label htmlFor="tour-exc" className="block text-xs font-bold text-muted mb-1">
+              Exclusions Note (Fuel, entrances, meals)
+            </label>
+            <input
+              id="tour-exc"
+              type="text"
+              placeholder="Fuel, entrance fees, and meals (paid directly at stops)."
+              value={exclusionsNote}
+              onChange={(e) => setExclusionsNote(e.target.value)}
+              className="h-10 w-full rounded-xl border border-outline-variant bg-surface px-3 text-xs"
             />
           </div>
 

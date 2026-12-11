@@ -45,7 +45,7 @@ export default function ToursPage() {
           </p>
         </div>
 
-        <div className="flex flex-wrap gap-2">
+        <div className="min-w-0 w-full sm:w-auto flex items-center gap-1.5 overflow-x-auto pb-1 touch-pan-x floating-nav-scroll sm:flex-wrap sm:overflow-visible sm:pb-0">
           {(
             [
               ['all', 'All Tours'],
@@ -59,7 +59,7 @@ export default function ToursPage() {
               type="button"
               onClick={() => setKindFilter(val)}
               className={cn(
-                'h-10 rounded-full px-4 text-sm font-semibold transition-colors',
+                'h-8 sm:h-9 shrink-0 rounded-full px-3.5 text-xs sm:text-sm font-semibold whitespace-nowrap transition-colors',
                 kindFilter === val
                   ? 'bg-primary text-white'
                   : 'border border-outline-variant bg-surface-low text-primary hover:bg-surface-high'
@@ -115,11 +115,17 @@ export default function ToursPage() {
                   <div className="min-w-0 lg:col-span-7 space-y-4">
                     <div className="flex flex-wrap items-start justify-between gap-3">
                       <div>
-                        <div className="flex items-center gap-2 mb-1">
+                        <div className="flex flex-wrap items-center gap-2 mb-1">
                           <Compass size={15} className="text-secondary" aria-hidden="true" />
                           <span className="text-xs font-bold uppercase tracking-wider text-muted">
                             {tour.kind === 'boat' ? 'Private Boat Package' : 'Private Land Tour'}
                           </span>
+                          {tour.duration_label && (
+                            <Badge tone="neutral">{tour.duration_label}</Badge>
+                          )}
+                          {tour.badge_label && (
+                            <Badge tone="tertiary">{tour.badge_label}</Badge>
+                          )}
                         </div>
                         <h2 className="font-display text-2xl font-semibold text-primary">
                           {tour.name}
@@ -176,6 +182,25 @@ export default function ToursPage() {
                         })}
                       </div>
                     )}
+
+                    <details className="rounded-2xl border border-outline-variant bg-surface px-3.5 py-2.5 text-xs">
+                      <summary className="cursor-pointer font-bold text-primary select-none">
+                        What’s Included / Excluded
+                      </summary>
+                      <div className="mt-2 space-y-1 text-muted leading-relaxed">
+                        <p>
+                          <strong className="text-secondary">Included:</strong>{' '}
+                          {tour.inclusions.join(', ')}
+                        </p>
+                        <p>
+                          <strong className="text-tertiary">Excluded:</strong>{' '}
+                          {tour.exclusions_note ||
+                            (tour.kind === 'boat'
+                              ? 'Island meals and optional gear/activity fees unless selected below.'
+                              : 'Fuel, entrance & environmental fees, and meals (paid directly at stops).')}
+                        </p>
+                      </div>
+                    </details>
 
                     <TourRateCalculator tour={tour} compact />
                   </div>

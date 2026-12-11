@@ -52,6 +52,22 @@ export async function fetchSiteSettings(): Promise<SiteSettings> {
       highlights: Array.isArray(row.about_info?.highlights)
         ? row.about_info.highlights
         : FALLBACK_SITE_SETTINGS.about_info.highlights,
+      team_members: Array.isArray(row.about_info?.team_members)
+        ? row.about_info.team_members
+        : FALLBACK_SITE_SETTINGS.about_info.team_members,
+    },
+    home_content: {
+      ...FALLBACK_SITE_SETTINGS.home_content,
+      ...(row.home_content ?? {}),
+      pickup_hubs: Array.isArray(row.home_content?.pickup_hubs) && row.home_content.pickup_hubs.length
+        ? row.home_content.pickup_hubs
+        : FALLBACK_SITE_SETTINGS.home_content.pickup_hubs,
+      reviews: Array.isArray(row.home_content?.reviews)
+        ? row.home_content.reviews
+        : FALLBACK_SITE_SETTINGS.home_content.reviews,
+      multi_day_combos: Array.isArray(row.home_content?.multi_day_combos)
+        ? row.home_content.multi_day_combos
+        : FALLBACK_SITE_SETTINGS.home_content.multi_day_combos,
     },
     other_phones: Array.isArray(row.other_phones)
       ? row.other_phones

@@ -2,7 +2,7 @@ import { useEffect, useId, useMemo, useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { Check, CheckCircle2, Minus, Plus, Tag, Upload } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
-import { useBookingDraft } from '@/context/BookingDraftContext';
+import { BOHOL_PICKUP_HUBS, useBookingDraft } from '@/context/BookingDraftContext';
 import { useNotifications } from '@/context/NotificationContext';
 import { createOnlineBooking, fetchVehicleBookedDates } from '@/services/bookingService';
 import { useSiteSettings } from '@/context/SiteSettingsContext';
@@ -11,6 +11,7 @@ import { uploadClientDocument } from '@/services/adminService';
 import { supabase } from '@/lib/supabase';
 import { formatPeso } from '@/lib/currency';
 import { diffDaysInclusive, todayManilaISO } from '@/lib/dates';
+import { TourTierSelector } from '@/components/booking/TourTierSelector';
 import { Badge } from '@/components/ui/Badge';
 import { cn } from '@/lib/utils';
 import type {
@@ -55,13 +56,13 @@ export default function BookServicePage() {
   const [startDate, setStartDate] = useState<string>(draft?.startDate || todayManilaISO());
   const [endDate, setEndDate] = useState<string>(draft?.endDate || todayManilaISO());
   const [paxCount, setPaxCount] = useState<number>(draft?.paxCount ?? 2);
-  const [pickupLocation, setPickupLocation] = useState('');
+  const [pickupLocation, setPickupLocation] = useState(draft?.pickupLocation ?? '');
   const [dropoffLocation, setDropoffLocation] = useState('');
   const [customerName, setCustomerName] = useState('');
   const [customerPhone, setCustomerPhone] = useState('');
   const [customerCountry, setCustomerCountry] = useState('Philippines');
   const [promoCode, setPromoCode] = useState(draft?.promoCode ?? '');
-  const [notes, setNotes] = useState('');
+  const [notes, setNotes] = useState(draft?.notes ?? '');
   const [licenseNo, setLicenseNo] = useState('');
   const [licenseFile, setLicenseFile] = useState<File | null>(null);
 
@@ -462,27 +463,11 @@ export default function BookServicePage() {
                   </div>
 
                   {selectedTour?.tiers && selectedTour.tiers.length > 0 && (
-                    <div className="grid gap-2 sm:grid-cols-3">
-                      {selectedTour.tiers.map((tier) => (
-                        <button
-                          key={tier.id}
-                          type="button"
-                          onClick={() => setTierId(tier.id)}
-                          className={cn(
-                            'rounded-xl border p-3 text-left transition-colors',
-                            tier.id === selectedTier?.id
-                              ? 'border-secondary bg-secondary-container/70 text-on-secondary-container'
-                              : 'border-outline-variant bg-surface text-primary'
-                          )}
-                        >
-                          <span className="block text-xs font-bold">{tier.label}</span>
-                          <span className="block text-xs text-muted">{tier.pax_label}</span>
-                          <span className="mt-1 block text-sm font-extrabold tabular-nums-ui">
-                            {formatPeso(tier.price_centavos)}
-                          </span>
-                        </button>
-                      ))}
-                    </div>
+                    <TourTierSelector
+                      tiers={selectedTour.tiers}
+                      selectedTierId={selectedTier?.id}
+                      onSelect={setTierId}
+                    />
                   )}
 
                   {selectedTour?.addons && selectedTour.addons.length > 0 && (
@@ -653,6 +638,26 @@ export default function BookServicePage() {
                     onChange={(e) => setPickupLocation(e.target.value)}
                     className="h-11 w-full rounded-xl border border-outline-variant bg-surface px-3 text-sm text-primary"
                   />
+                  <div className="mt-1.5 flex flex-wrap gap-1.5">
+                    {(settings.home_content.pickup_hubs.length
+                      ? settings.home_content.pickup_hubs
+                      : BOHOL_PICKUP_HUBS
+                    ).map((hub) => (
+                      <button
+                        key={hub}
+                        type="button"
+                        onClick={() => setPickupLocation(hub)}
+                        className={cn(
+                          'rounded-full border px-2.5 py-0.5 text-[11px] font-semibold transition-colors',
+                          pickupLocation === hub
+                            ? 'border-secondary bg-secondary-container text-on-secondary-container'
+                            : 'border-outline-variant bg-surface-low text-muted hover:text-primary'
+                        )}
+                      >
+                        {hub}
+                      </button>
+                    ))}
+                  </div>
                 </div>
                 <div>
                   <label htmlFor="dropoff-loc" className="block text-xs font-bold text-muted mb-1">

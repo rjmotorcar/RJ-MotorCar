@@ -159,7 +159,9 @@ export default function VehicleDetailPage() {
             <div className="grid grid-cols-2 gap-2.5">
               {Object.entries(vehicle.specs).map(([k, val]) => (
                 <div key={k} className="rounded-xl bg-surface p-3 border border-outline-variant/70">
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-muted">{k}</p>
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-muted">
+                    {k.replace(/_/g, ' ')}
+                  </p>
                   <p className="text-sm font-semibold text-primary">{val}</p>
                 </div>
               ))}

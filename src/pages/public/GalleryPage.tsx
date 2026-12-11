@@ -114,7 +114,7 @@ export default function GalleryPage() {
         <div
           role="group"
           aria-label="Gallery categories"
-          className="floating-card flex flex-wrap items-center gap-1.5 p-2.5"
+          className="floating-card flex items-center gap-1.5 overflow-x-auto p-2 touch-pan-x floating-nav-scroll sm:flex-wrap sm:p-2.5"
         >
           {FILTERS.map((f) => {
             const isSelected = category === f.value;
@@ -125,7 +125,7 @@ export default function GalleryPage() {
                 aria-pressed={isSelected}
                 onClick={() => selectCategory(f.value)}
                 className={cn(
-                  'relative rounded-full px-4 py-2 text-xs sm:text-sm font-semibold transition-colors',
+                  'relative shrink-0 rounded-full px-3.5 py-1.5 text-xs sm:text-sm font-semibold whitespace-nowrap transition-colors',
                   isSelected ? 'text-white' : 'text-primary hover:bg-surface-high'
                 )}
               >

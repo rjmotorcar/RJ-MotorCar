@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { CheckCircle2, Compass, MapPin, Upload } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 import { useSiteSettings } from '@/context/SiteSettingsContext';
+import { HomeContentEditor } from '@/components/admin/HomeContentEditor';
 import { SpotsManager } from '@/components/admin/SpotsManager';
 import { TourMediaStopsEditor } from '@/components/admin/TourMediaStopsEditor';
 import { updateSiteSettings, uploadPublicMedia } from '@/services/adminService';
@@ -175,6 +176,20 @@ export default function AdminSettingsPage() {
             .filter(Boolean),
           operating_hours: form.about_info.operating_hours.trim(),
           pickup_notes: form.about_info.pickup_notes.trim(),
+          instagram_url: form.about_info.instagram_url?.trim() || '',
+          tiktok_url: form.about_info.tiktok_url?.trim() || '',
+          messenger_url: form.about_info.messenger_url?.trim() || '',
+          team_members: (form.about_info.team_members ?? []).filter((m) => m.name.trim()),
+        },
+        home_content: {
+          ...form.home_content,
+          trust_badge: form.home_content.trust_badge.trim(),
+          spotlight_badge: form.home_content.spotlight_badge.trim(),
+          spotlight_title: form.home_content.spotlight_title.trim(),
+          spotlight_description: form.home_content.spotlight_description.trim(),
+          pickup_hubs: form.home_content.pickup_hubs.filter(Boolean),
+          reviews: form.home_content.reviews.filter((r) => r.author.trim() && r.quote.trim()),
+          multi_day_combos: form.home_content.multi_day_combos.filter((c) => c.title.trim()),
         },
         updated_by: user?.id ?? null,
       });
@@ -509,6 +524,63 @@ export default function AdminSettingsPage() {
           </div>
         </div>
 
+        <div className="grid gap-3 sm:grid-cols-3">
+          <div>
+            <label htmlFor="ab-ig" className="block text-xs font-bold text-muted mb-1">
+              Instagram URL
+            </label>
+            <input
+              id="ab-ig"
+              type="url"
+              placeholder="https://www.instagram.com/rjmotorbikecarrental"
+              value={form.about_info.instagram_url ?? ''}
+              onChange={(e) =>
+                setForm({
+                  ...form,
+                  about_info: { ...form.about_info, instagram_url: e.target.value },
+                })
+              }
+              className="h-10 w-full rounded-xl border border-outline-variant bg-surface px-3 text-xs"
+            />
+          </div>
+          <div>
+            <label htmlFor="ab-tt" className="block text-xs font-bold text-muted mb-1">
+              TikTok URL
+            </label>
+            <input
+              id="ab-tt"
+              type="url"
+              placeholder="https://www.tiktok.com/@rjmotorbikecarrental"
+              value={form.about_info.tiktok_url ?? ''}
+              onChange={(e) =>
+                setForm({
+                  ...form,
+                  about_info: { ...form.about_info, tiktok_url: e.target.value },
+                })
+              }
+              className="h-10 w-full rounded-xl border border-outline-variant bg-surface px-3 text-xs"
+            />
+          </div>
+          <div>
+            <label htmlFor="ab-ms" className="block text-xs font-bold text-muted mb-1">
+              Messenger URL
+            </label>
+            <input
+              id="ab-ms"
+              type="url"
+              placeholder="https://m.me/rjmotorbikecarrental"
+              value={form.about_info.messenger_url ?? ''}
+              onChange={(e) =>
+                setForm({
+                  ...form,
+                  about_info: { ...form.about_info, messenger_url: e.target.value },
+                })
+              }
+              className="h-10 w-full rounded-xl border border-outline-variant bg-surface px-3 text-xs"
+            />
+          </div>
+        </div>
+
         <div>
           <label htmlFor="ab-highlights" className="block text-xs font-bold text-muted mb-1">
             Highlights (one per line)
@@ -522,6 +594,18 @@ export default function AdminSettingsPage() {
           />
         </div>
       </section>
+
+      <HomeContentEditor
+        homeContent={form.home_content}
+        onHomeContentChange={(nextHome) => setForm({ ...form, home_content: nextHome })}
+        teamMembers={form.about_info.team_members ?? []}
+        onTeamMembersChange={(nextTeam) =>
+          setForm({
+            ...form,
+            about_info: { ...form.about_info, team_members: nextTeam },
+          })
+        }
+      />
 
       {/* Payment Instructions (GCash / Bank) */}
       <section className="floating-card p-5 space-y-4 text-sm">

@@ -188,8 +188,40 @@ export function PublicLayout() {
           </div>
 
           <div className="flex flex-col items-start gap-2 sm:items-end justify-between">
+            <div className="flex flex-wrap gap-3 text-xs font-semibold text-primary">
+              {settings.facebook_url && (
+                <a
+                  href={settings.facebook_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-secondary transition-colors"
+                >
+                  Facebook
+                </a>
+              )}
+              {settings.about_info.instagram_url && (
+                <a
+                  href={settings.about_info.instagram_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-secondary transition-colors"
+                >
+                  Instagram
+                </a>
+              )}
+              {settings.about_info.tiktok_url && (
+                <a
+                  href={settings.about_info.tiktok_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-secondary transition-colors"
+                >
+                  TikTok
+                </a>
+              )}
+            </div>
             <p className="text-xs font-medium text-muted">
-              Calape · Tagbilaran · Panglao · Bohol
+              Tubigon · Calape · Tagbilaran · Panglao
             </p>
             <p className="text-xs text-muted">
               &copy; {new Date().getFullYear()} {settings.business_name}

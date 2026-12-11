@@ -113,6 +113,45 @@ export default function AboutUsPage() {
         )}
       </section>
 
+      {/* Meet Your Local Team & Drivers */}
+      {(about.team_members?.length ?? 0) > 0 && (
+        <section className="space-y-3">
+          <div>
+            <h2 className="font-display text-xl sm:text-2xl font-semibold text-primary">
+              Meet Your Local Team
+            </h2>
+            <p className="text-xs sm:text-sm text-muted">
+              Friendly Boholano coordinators and driver-guides supporting your trip.
+            </p>
+          </div>
+
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {about.team_members!.map((member) => {
+              const initials = member.name
+                .split(' ')
+                .filter(Boolean)
+                .slice(0, 2)
+                .map((part) => part[0]?.toUpperCase() ?? '')
+                .join('');
+              return (
+                <div key={member.name} className="floating-card p-5 space-y-2.5">
+                  <div className="flex items-center gap-3">
+                    <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-bold text-tertiary-gold">
+                      {initials}
+                    </span>
+                    <div className="min-w-0">
+                      <h3 className="truncate text-sm font-bold text-primary">{member.name}</h3>
+                      <p className="truncate text-xs font-semibold text-secondary">{member.role}</p>
+                    </div>
+                  </div>
+                  <p className="text-xs leading-relaxed text-muted">{member.bio}</p>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+      )}
+
       {/* Contact Details + Map */}
       <div className="grid gap-6 lg:grid-cols-12">
         <div className="min-w-0 lg:col-span-5 space-y-4">
@@ -191,8 +230,19 @@ export default function AboutUsPage() {
                   className="floating-control inline-flex h-11 items-center gap-2 rounded-full bg-secondary px-5 text-sm font-semibold text-white"
                 >
                   <MessageCircle size={17} aria-hidden="true" />
-                  <span>Message on WhatsApp</span>
+                  <span>WhatsApp</span>
                 </a>
+                {about.messenger_url && (
+                  <a
+                    href={about.messenger_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex h-11 items-center gap-1.5 rounded-full border border-outline-variant bg-surface px-4 text-xs font-semibold text-primary hover:bg-surface-high"
+                  >
+                    <span>Messenger</span>
+                    <ExternalLink size={13} aria-hidden="true" />
+                  </a>
+                )}
                 {settings.facebook_url && (
                   <a
                     href={settings.facebook_url}
@@ -200,7 +250,29 @@ export default function AboutUsPage() {
                     rel="noopener noreferrer"
                     className="inline-flex h-11 items-center gap-1.5 rounded-full border border-outline-variant bg-surface px-4 text-xs font-semibold text-primary hover:bg-surface-high"
                   >
-                    <span>Facebook Page</span>
+                    <span>Facebook</span>
+                    <ExternalLink size={13} aria-hidden="true" />
+                  </a>
+                )}
+                {about.instagram_url && (
+                  <a
+                    href={about.instagram_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex h-11 items-center gap-1.5 rounded-full border border-outline-variant bg-surface px-4 text-xs font-semibold text-primary hover:bg-surface-high"
+                  >
+                    <span>Instagram</span>
+                    <ExternalLink size={13} aria-hidden="true" />
+                  </a>
+                )}
+                {about.tiktok_url && (
+                  <a
+                    href={about.tiktok_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex h-11 items-center gap-1.5 rounded-full border border-outline-variant bg-surface px-4 text-xs font-semibold text-primary hover:bg-surface-high"
+                  >
+                    <span>TikTok</span>
                     <ExternalLink size={13} aria-hidden="true" />
                   </a>
                 )}
@@ -210,15 +282,29 @@ export default function AboutUsPage() {
         </div>
 
         <div className="min-w-0 lg:col-span-7">
-          <div className="floating-card overflow-hidden p-2 h-full min-h-[340px]">
+          <div className="floating-card flex h-full min-h-[340px] flex-col overflow-hidden p-2">
             <iframe
               src={settings.map_embed_url}
               title={`${settings.business_name} Tagbilaran & Bohol Map`}
               loading="lazy"
               allowFullScreen
               referrerPolicy="no-referrer-when-downgrade"
-              className="h-full min-h-[340px] w-full rounded-xl border-0"
+              className="min-h-[300px] flex-1 w-full rounded-xl border-0"
             />
+            <div className="flex flex-wrap items-center justify-between gap-2 px-2.5 pt-2.5 pb-1 text-xs">
+              <span className="font-medium text-muted">
+                Coverage: Tagbilaran · Panglao Airport &amp; Resorts · Calape
+              </span>
+              <a
+                href={`https://maps.google.com/?q=${encodeURIComponent(settings.address || 'Manga, Tagbilaran City, Bohol')}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 font-bold text-secondary hover:underline"
+              >
+                <span>Open in Google Maps</span>
+                <ExternalLink size={12} aria-hidden="true" />
+              </a>
+            </div>
           </div>
         </div>
       </div>

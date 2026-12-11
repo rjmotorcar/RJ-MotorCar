@@ -44,6 +44,11 @@ export function VehicleCard({
       <span className="absolute left-3 top-3 rounded-full border border-outline-variant/80 bg-surface-low/92 px-2.5 py-1 text-[11px] font-semibold leading-none text-primary shadow-xs backdrop-blur-md">
         {CATEGORY_LABELS[vehicle.category] || vehicle.category}
       </span>
+      {vehicle.specs.model_badge && (
+        <span className="absolute right-3 top-3 rounded-full bg-primary/88 px-2.5 py-1 text-[10px] font-bold leading-none text-tertiary-gold shadow-xs backdrop-blur-md">
+          {vehicle.specs.model_badge}
+        </span>
+      )}
     </div>
   );
 
@@ -70,6 +75,12 @@ export function VehicleCard({
             vehicle.name
           )}
         </Heading>
+
+        {vehicle.specs.best_for && (
+          <p className="mt-1 text-[11px] font-semibold text-secondary">
+            {vehicle.specs.best_for}
+          </p>
+        )}
 
         <p className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted">
           <span className="inline-flex items-center gap-1 font-medium text-primary/85">

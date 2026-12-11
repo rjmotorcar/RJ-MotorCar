@@ -1,13 +1,16 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Compass, Image as ImageIcon, MapPin, Search } from 'lucide-react';
+import { Check, Compass, Image as ImageIcon, MapPin, Plus, Search } from 'lucide-react';
+import { useBookingDraft } from '@/context/BookingDraftContext';
 import { fetchSpots, fetchTours } from '@/services/catalogService';
+import { CustomRouteBar } from '@/components/booking/CustomRouteBar';
 import { TiltCard3D } from '@/components/motion/TiltCard3D';
 import { Badge } from '@/components/ui/Badge';
 import { cn } from '@/lib/utils';
 import type { Spot, TourPackage } from '@/types';
 
 export default function SpotsPage() {
+  const { customRouteStops, toggleRouteStop } = useBookingDraft();
   const [spots, setSpots] = useState<Spot[]>([]);
   const [tours, setTours] = useState<TourPackage[]>([]);
   const [loading, setLoading] = useState(true);
@@ -67,11 +70,11 @@ export default function SpotsPage() {
         <div>
           <h1 className="font-display text-3xl font-semibold text-primary">Spots to Visit</h1>
           <p className="text-sm text-muted">
-            All destinations included across our Bohol tour packages and custom routes.
+            Tap + Add to Route on any Bohol destination to build your custom private itinerary.
           </p>
         </div>
 
-        <div className="relative">
+        <div className="relative w-full sm:w-64">
           <Search
             size={15}
             className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-muted"
@@ -83,21 +86,21 @@ export default function SpotsPage() {
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search spot or town…"
             aria-label="Search spots"
-            className="h-10 w-60 rounded-full border border-outline-variant bg-surface-low pl-9 pr-4 text-xs"
+            className="h-10 w-full rounded-full border border-outline-variant bg-surface-low pl-9 pr-4 text-xs"
           />
         </div>
       </div>
 
-      <div className="flex flex-wrap gap-2">
+      <div className="flex items-center gap-1.5 overflow-x-auto pb-1 touch-pan-x floating-nav-scroll sm:flex-wrap sm:overflow-visible sm:pb-0">
         {categories.map((c) => (
           <button
             key={c}
             type="button"
             onClick={() => setCategory(c)}
             className={cn(
-              'h-9 rounded-full px-4 text-xs font-semibold transition-colors',
+              'h-8 sm:h-9 shrink-0 rounded-full px-3.5 text-xs font-semibold whitespace-nowrap transition-colors',
               category === c
-                ? 'bg-primary text-white'
+                ? 'bg-primary text-white shadow-xs'
                 : 'border border-outline-variant bg-surface-low text-primary hover:bg-surface-high'
             )}
           >
@@ -166,16 +169,46 @@ export default function SpotsPage() {
                   </div>
                 )}
 
-                {spot.entrance_fee_label && (
-                  <p className="mt-auto pt-3 text-xs font-semibold text-primary">
-                    Fee note: {spot.entrance_fee_label}
-                  </p>
-                )}
+                <div className="mt-auto pt-3 flex items-center justify-between gap-2 border-t border-outline-variant/65">
+                  <span className="text-xs font-semibold text-muted truncate">
+                    {spot.entrance_fee_label || 'Open stop'}
+                  </span>
+                  {(() => {
+                    const added = customRouteStops.includes(spot.name);
+                    return (
+                      <button
+                        type="button"
+                        onClick={() => toggleRouteStop(spot.name)}
+                        aria-pressed={added}
+                        className={cn(
+                          'inline-flex h-8 shrink-0 items-center gap-1 rounded-full px-3 text-xs font-bold transition-colors',
+                          added
+                            ? 'bg-primary text-tertiary-gold shadow-xs'
+                            : 'border border-outline-variant bg-surface text-primary hover:bg-secondary hover:border-secondary hover:text-white'
+                        )}
+                      >
+                        {added ? (
+                          <>
+                            <Check size={12} aria-hidden="true" />
+                            <span>Added</span>
+                          </>
+                        ) : (
+                          <>
+                            <Plus size={12} aria-hidden="true" />
+                            <span>Add to Route</span>
+                          </>
+                        )}
+                      </button>
+                    );
+                  })()}
+                </div>
               </TiltCard3D>
             );
           })}
         </div>
       )}
+
+      <CustomRouteBar />
     </div>
   );
 }

@@ -18,14 +18,15 @@ export function HeroMotionBackdrop({ scenes, activeIndex }: HeroMotionBackdropPr
   if (!activeScene) return null;
 
   return (
-    <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 h-full w-full overflow-hidden"
+    >
       <AnimatePresence mode="sync" initial={false}>
         <motion.img
           key={`${activeScene.url}-${safeIdx}`}
           src={activeScene.url}
           alt=""
-          width={1600}
-          height={900}
           fetchPriority={safeIdx === 0 ? 'high' : 'auto'}
           initial={
             shouldReduceMotion
@@ -55,12 +56,13 @@ export function HeroMotionBackdrop({ scenes, activeIndex }: HeroMotionBackdropPr
                   x: { duration: 7.5, ease: 'linear' },
                 }
           }
-          className="absolute inset-0 h-full w-full object-cover object-center will-change-transform"
+          style={{ width: '100%', height: '100%' }}
+          className="absolute inset-0 h-full w-full min-h-full min-w-full object-cover object-center will-change-transform"
         />
       </AnimatePresence>
 
       {/* Directional contrast scrim for crisp readability */}
-      <div className="absolute inset-0 bg-gradient-to-b from-primary/88 via-primary/72 to-primary/92 lg:bg-gradient-to-r lg:from-primary/94 lg:via-primary/76 lg:to-primary/30" />
+      <div className="absolute inset-0 bg-gradient-to-b from-primary/85 via-primary/58 to-primary/88 md:bg-gradient-to-r md:from-primary/90 md:via-primary/68 md:to-primary/32" />
 
       {/* Subtle moving coastal light shimmer */}
       {!shouldReduceMotion && (

@@ -78,6 +78,12 @@ export interface PaymentInstructionsConfig {
   notes: string;
 }
 
+export interface TeamMember {
+  name: string;
+  role: string;
+  bio: string;
+}
+
 export interface AboutInfoConfig {
   headline: string;
   subtitle: string;
@@ -85,6 +91,39 @@ export interface AboutInfoConfig {
   highlights: string[];
   operating_hours: string;
   pickup_notes: string;
+  instagram_url?: string;
+  tiktok_url?: string;
+  messenger_url?: string;
+  team_members?: TeamMember[];
+}
+
+export interface HomeReviewItem {
+  author: string;
+  origin: string;
+  trip_label: string;
+  rating: number;
+  quote: string;
+}
+
+export interface MultiDayComboItem {
+  id: string;
+  tag: string;
+  badge: string;
+  title: string;
+  description: string;
+  price_centavos: number;
+  price_unit: string;
+  promo_code?: string;
+}
+
+export interface HomeContentConfig {
+  trust_badge: string;
+  pickup_hubs: string[];
+  spotlight_badge: string;
+  spotlight_title: string;
+  spotlight_description: string;
+  reviews: HomeReviewItem[];
+  multi_day_combos: MultiDayComboItem[];
 }
 
 export interface SiteSettings {
@@ -110,6 +149,7 @@ export interface SiteSettings {
   booking_rules: BookingRulesConfig;
   payment_instructions: PaymentInstructionsConfig;
   about_info: AboutInfoConfig;
+  home_content: HomeContentConfig;
   updated_at: string;
 }
 
@@ -172,6 +212,9 @@ export interface TourPackage {
   gallery_urls: string[];
   inclusions: string[];
   stops: TourStop[];
+  duration_label?: string | null;
+  badge_label?: string | null;
+  exclusions_note?: string | null;
   is_featured: boolean;
   is_published: boolean;
   sort_order: number;
@@ -198,6 +241,8 @@ export interface LocalFood {
   food_name: string;
   description: string;
   price_label: string;
+  category?: string;
+  image_url?: string | null;
   is_published: boolean;
   sort_order: number;
 }
@@ -345,5 +390,7 @@ export interface BookingDraft {
   startDate?: string;
   endDate?: string;
   paxCount?: number;
+  pickupLocation?: string;
+  notes?: string;
   promoCode?: string;
 }

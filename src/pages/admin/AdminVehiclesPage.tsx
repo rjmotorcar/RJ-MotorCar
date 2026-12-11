@@ -27,6 +27,9 @@ export default function AdminVehiclesPage() {
   const [imageUrl, setImageUrl] = useState('/images/vehicles/vios.jpg');
   const [galleryUrls, setGalleryUrls] = useState<string[]>(['/images/vehicles/vios.jpg']);
   const [capacityLabel, setCapacityLabel] = useState('1–4 pax');
+  const [modelBadge, setModelBadge] = useState('');
+  const [bestFor, setBestFor] = useState('');
+  const [comfortSpec, setComfortSpec] = useState('');
   const [status, setStatus] = useState<VehicleStatus>('available');
   const [isPublished, setIsPublished] = useState(true);
   const [sortOrder, setSortOrder] = useState(1);
@@ -60,6 +63,9 @@ export default function AdminVehiclesPage() {
     setImageUrl('/images/vehicles/vios.jpg');
     setGalleryUrls(['/images/vehicles/vios.jpg']);
     setCapacityLabel('1–4 pax');
+    setModelBadge('2024 Model · Clean');
+    setBestFor('');
+    setComfortSpec('Dual AC');
     setStatus('available');
     setIsPublished(true);
     setSortOrder(vehicles.length + 1);
@@ -81,6 +87,9 @@ export default function AdminVehiclesPage() {
     setImageUrl(v.image_url);
     setGalleryUrls(v.gallery_urls?.length ? v.gallery_urls : [v.image_url]);
     setCapacityLabel(v.specs?.capacity || `${v.seats} pax`);
+    setModelBadge(v.specs?.model_badge || '');
+    setBestFor(v.specs?.best_for || '');
+    setComfortSpec(v.specs?.aircon || v.specs?.helmet || '');
     setStatus(v.status);
     setIsPublished(v.is_published);
     setSortOrder(v.sort_order);
@@ -127,7 +136,17 @@ export default function AdminVehiclesPage() {
         plate_number: plateNumber.trim() || null,
         image_url: imageUrl.trim(),
         gallery_urls: cleanGallery.length ? cleanGallery : [imageUrl.trim()],
-        specs: { ...(editing?.specs ?? {}), capacity: capacityLabel.trim() },
+        specs: {
+          ...(editing?.specs ?? {}),
+          capacity: capacityLabel.trim(),
+          ...(modelBadge.trim() ? { model_badge: modelBadge.trim() } : {}),
+          ...(bestFor.trim() ? { best_for: bestFor.trim() } : {}),
+          ...(comfortSpec.trim()
+            ? category === 'motorbike'
+              ? { helmet: comfortSpec.trim() }
+              : { aircon: comfortSpec.trim() }
+            : {}),
+        },
         status,
         is_published: isPublished,
         sort_order: sortOrder,
@@ -381,6 +400,48 @@ export default function AdminVehiclesPage() {
                   }}
                 />
               </label>
+            </div>
+          </div>
+
+          <div className="grid gap-3 sm:grid-cols-3">
+            <div>
+              <label htmlFor="veh-badge" className="block text-xs font-bold text-muted mb-1">
+                Model Badge
+              </label>
+              <input
+                id="veh-badge"
+                type="text"
+                placeholder="2024 Model · Clean"
+                value={modelBadge}
+                onChange={(e) => setModelBadge(e.target.value)}
+                className="h-10 w-full rounded-xl border border-outline-variant bg-surface px-3 text-xs"
+              />
+            </div>
+            <div>
+              <label htmlFor="veh-best" className="block text-xs font-bold text-muted mb-1">
+                Best For Tag
+              </label>
+              <input
+                id="veh-best"
+                type="text"
+                placeholder="Best for Couples & Countryside"
+                value={bestFor}
+                onChange={(e) => setBestFor(e.target.value)}
+                className="h-10 w-full rounded-xl border border-outline-variant bg-surface px-3 text-xs"
+              />
+            </div>
+            <div>
+              <label htmlFor="veh-comfort" className="block text-xs font-bold text-muted mb-1">
+                AC / Helmet Note
+              </label>
+              <input
+                id="veh-comfort"
+                type="text"
+                placeholder="Dual AC / 2 helmets included"
+                value={comfortSpec}
+                onChange={(e) => setComfortSpec(e.target.value)}
+                className="h-10 w-full rounded-xl border border-outline-variant bg-surface px-3 text-xs"
+              />
             </div>
           </div>
 

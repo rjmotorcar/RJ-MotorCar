@@ -240,6 +240,29 @@
   .modal-surface {
     box-shadow: var(--shadow-modal);
   }
+
+  /* Full-screen hero sizing: mobile & landscape tablets/desktop full viewport; portrait tablets keep generous mid-screen breathing room */
+  .hero-viewport {
+    min-height: calc(100svh - 140px);
+  }
+
+  @media (min-width: 768px) and (orientation: portrait) {
+    .hero-viewport {
+      min-height: clamp(500px, 56svh, 660px);
+    }
+  }
+
+  @media (min-width: 768px) and (max-width: 1023px) and (orientation: landscape) {
+    .hero-viewport {
+      min-height: calc(100svh - 140px);
+    }
+  }
+
+  @media (min-width: 1024px) and (orientation: landscape) {
+    .hero-viewport {
+      min-height: calc(100svh - 64px);
+    }
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

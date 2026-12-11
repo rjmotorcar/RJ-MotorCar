@@ -4,6 +4,7 @@ import { Check, Minus, Plus, Sparkles } from 'lucide-react';
 import { useBookingDraft } from '@/context/BookingDraftContext';
 import { formatPeso } from '@/lib/currency';
 import { cn } from '@/lib/utils';
+import { TourTierSelector } from '@/components/booking/TourTierSelector';
 import type { TourAddon, TourPackage, TourTier } from '@/types';
 
 interface TourRateCalculatorProps {
@@ -77,36 +78,16 @@ export function TourRateCalculator({ tour, compact = false }: TourRateCalculator
   }
 
   return (
-    <div className="rounded-2xl border border-outline-variant bg-surface p-4 space-y-4">
+    <div className="rounded-2xl border border-outline-variant bg-surface p-3 sm:p-4 space-y-3.5 sm:space-y-4">
       <div>
-        <p className="text-xs font-bold uppercase tracking-wider text-muted mb-2">
+        <p className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-muted mb-2">
           {tour.kind === 'boat' ? 'Select Group Size' : 'Select Vehicle Tier'}
         </p>
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-          {tiers.map((tier) => {
-            const active = tier.id === selectedTier?.id;
-            return (
-              <button
-                key={tier.id}
-                type="button"
-                onClick={() => setSelectedTierId(tier.id)}
-                aria-pressed={active}
-                className={cn(
-                  'flex flex-col items-start rounded-xl border p-3 text-left transition-colors min-h-14',
-                  active
-                    ? 'border-secondary bg-secondary-container/70 text-on-secondary-container shadow-xs'
-                    : 'border-outline-variant bg-surface-low text-primary hover:border-secondary/50'
-                )}
-              >
-                <span className="text-xs font-bold">{tier.label}</span>
-                <span className="text-xs text-muted">{tier.pax_label}</span>
-                <span className="mt-1 text-sm font-extrabold tabular-nums-ui text-primary">
-                  {formatPeso(tier.price_centavos)}
-                </span>
-              </button>
-            );
-          })}
-        </div>
+        <TourTierSelector
+          tiers={tiers}
+          selectedTierId={selectedTier?.id}
+          onSelect={setSelectedTierId}
+        />
       </div>
 
       {groupedAddons.length > 0 && (
